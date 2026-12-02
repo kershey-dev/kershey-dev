@@ -16,16 +16,12 @@
 
 <img src="assets/section-work.svg" alt="Selected work" width="100%" />
 
-<table>
-<tr>
-<td width="50%"><img src="assets/project-xillafit.svg" alt="XillaFit" width="100%" /></td>
-<td width="50%"><img src="assets/project-habit-stack.svg" alt="Habit Stack" width="100%" /></td>
-</tr>
-<tr>
-<td width="50%"><img src="assets/project-consultation-system.svg" alt="Consultation System" width="100%" /></td>
-<td width="50%"><img src="assets/project-automation-lab.svg" alt="Automation Lab" width="100%" /></td>
-</tr>
-</table>
+<div align="center">
+<img src="assets/project-xillafit.svg" alt="XillaFit" width="436" />
+<a href="https://habit-stack-azure.vercel.app"><img src="assets/project-habit-stack.svg" alt="Habit Stack" width="436" /></a>
+<img src="assets/project-consultation-system.svg" alt="Consultation System" width="436" />
+<img src="assets/project-automation-lab.svg" alt="Automation Lab" width="436" />
+</div>
 
 <img src="assets/section-currently.svg" alt="Currently" width="100%" />
 
@@ -34,6 +30,9 @@
 <img src="assets/section-activity.svg" alt="Activity" width="100%" />
 
 <img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/stats.svg" alt="Top languages and GitHub numbers" width="100%" />
+
+<!-- Streak look: use streak-default.svg or streak-aura.svg -->
+<img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/streak-default.svg" alt="Contribution streak" width="100%" />
 
 <img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/building.svg" alt="Latest public commits" width="100%" />
 

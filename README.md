@@ -17,10 +17,10 @@
 <img src="assets/section-work.svg" alt="Selected work" width="100%" />
 
 <div align="center">
-<img src="assets/project-xillafit.svg" alt="XillaFit" width="436" />
-<a href="https://habit-stack-azure.vercel.app"><img src="assets/project-habit-stack.svg" alt="Habit Stack" width="436" /></a>
-<img src="assets/project-consultation-system.svg" alt="Consultation System" width="436" />
-<img src="assets/project-automation-lab.svg" alt="Automation Lab" width="436" />
+<img src="assets/project-xillafit.svg" alt="XillaFit" width="408" />
+<a href="https://habit-stack-azure.vercel.app"><img src="assets/project-habit-stack.svg" alt="Habit Stack" width="408" /></a>
+<img src="assets/project-consultation-system.svg" alt="Consultation System" width="408" />
+<img src="assets/project-automation-lab.svg" alt="Automation Lab" width="408" />
 </div>
 
 <img src="assets/section-currently.svg" alt="Currently" width="100%" />

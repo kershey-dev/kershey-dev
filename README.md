@@ -2,11 +2,13 @@
 
 <img src="assets/header.svg" alt="Kershey - Web Developer, Builder, BSIT Student" width="100%" />
 
-[Portfolio](#) · [LinkedIn](#) · [Email](#)
+<a href="#"><img src="assets/btn-portfolio.svg" alt="Portfolio" /></a>
+<a href="#"><img src="assets/btn-linkedin.svg" alt="LinkedIn" /></a>
+<a href="#"><img src="assets/btn-email.svg" alt="Email" /></a>
 
 </div>
 
-I turn ideas into practical digital products, from web apps and interactive experiences to productivity systems and automation workflows.
+<img src="assets/about.svg" alt="I turn ideas into practical digital products: web apps and interactive experiences, productivity systems, automation workflows." width="100%" />
 
 <img src="assets/section-stack.svg" alt="Stack" width="100%" />
 

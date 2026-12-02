@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="52" viewBox="0 0 440 52" role="img" aria-label="Activity">
+<style>
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}
+  .sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+  .mark{fill:#58a6ff;animation:blink 1.2s steps(1) infinite}
+  .pulse{fill:#58a6ff;animation:run 5s ease-in-out infinite;animation-delay:1.7999999999999998s}
+  @keyframes blink{0%,60%{opacity:1}60.01%,100%{opacity:.25}}
+  @keyframes run{0%{transform:translateX(-120px);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(900px);opacity:0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<text class="mono mark" x="2" y="30" font-size="20" font-weight="700">&gt;</text>
+<text class="sans" x="26" y="31" font-size="22" font-weight="700" fill="#e6edf3">Activity</text>
+<text class="mono" x="898" y="30" font-size="13" fill="#8b949e" text-anchor="end">04 / 04</text>
+<rect x="0" y="43" width="900" height="2" rx="1" fill="#30363d"/>
+<rect class="pulse" x="0" y="43" width="120" height="2" rx="1"/>
+</svg>

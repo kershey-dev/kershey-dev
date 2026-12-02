@@ -2,6 +2,7 @@
 // Usage: GITHUB_TOKEN=... GH_USER=name node scripts/generate-profile.mjs <outDir>
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { cropView, stackViews } from "./mobile.mjs";
 
 const user = process.env.GH_USER;
 const token = process.env.GITHUB_TOKEN;
@@ -634,6 +635,17 @@ ${HROLES.map((r, i) => `<text class="mono role r${i}" x="42" y="192" style="anim
 </svg>
 `;
 
+// ---------- phone-width versions ----------
+// streak: keep the center column (ring, form label), which is the part worth reading on a phone
+const streakAuraMobile = cropView(
+  streakAura.replaceAll('x="1" y="1" width="898"', 'x="271" y="1" width="358"'),
+  [270, 0, 360, 230]
+);
+// player: level and XP on top, badges underneath
+const playerMobile = stackViews(player, 400, [[40, 24, 478, 152], [510, 20, 380, 176]], { background: "#161b22" });
+// stats: languages on top, numbers underneath
+const statsMobile = stackViews(stats, 360, [[14, 14, 440, 222], [506, 14, 300, 190]], { background: "#161b22" });
+
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "stats.svg"), stats);
 writeFileSync(join(outDir, "building.svg"), building);
@@ -641,6 +653,9 @@ writeFileSync(join(outDir, "streak-default.svg"), streakDefault);
 writeFileSync(join(outDir, "streak-aura.svg"), streakAura);
 writeFileSync(join(outDir, "player.svg"), player);
 writeFileSync(join(outDir, "header.svg"), header);
+writeFileSync(join(outDir, "streak-aura-mobile.svg"), streakAuraMobile);
+writeFileSync(join(outDir, "player-mobile.svg"), playerMobile);
+writeFileSync(join(outDir, "stats-mobile.svg"), statsMobile);
 console.log(
   `stats: ${repos.length} repos${includesPrivate ? " (incl. private)" : ""}, ${top.map((t) => t.name).join("/")}, ${activity.length} activity rows, streak ${current}/${longest}`
 );

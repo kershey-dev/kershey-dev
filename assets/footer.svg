@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="110" viewBox="0 0 900 110" role="img" aria-label="Build, learn, improve, repeat">
+<style>
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}
+  .sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+  .w{fill:#30363d;animation:lit 8s infinite}
+  .w0{animation-delay:0s}
+  .w1{animation-delay:2s}
+  .w2{animation-delay:4s}
+  .w3{animation-delay:6s}
+  @keyframes lit{0%{fill:#30363d}4%{fill:#58a6ff}22%{fill:#58a6ff}28%{fill:#30363d}100%{fill:#30363d}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<text class="mono w w0" x="166.5" y="58" font-size="34" font-weight="700">BUILD</text>
+<text class="mono w w1" x="299.5" y="58" font-size="34" font-weight="700">LEARN</text>
+<text class="mono w w2" x="432.5" y="58" font-size="34" font-weight="700">IMPROVE</text>
+<text class="mono w w3" x="607.5" y="58" font-size="34" font-weight="700">REPEAT</text>
+<text class="sans" x="450" y="92" font-size="13" fill="#8b949e" text-anchor="middle">Turning ideas into useful software, one project at a time.</text>
+</svg>

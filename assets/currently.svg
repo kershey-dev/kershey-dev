@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="270" viewBox="0 0 900 270" role="img" aria-label="Currently learning React, Node.js, backend development and Docker; building web apps, tools, personal systems and automations; exploring AI workflows, UI systems and developer tooling">
+<style>
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}
+  .cur{fill:#58a6ff;animation:blink 1s steps(1) infinite}
+  @keyframes blink{0%,50%{opacity:1}50.01%,100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="a0"><rect x="28" y="72" width="0" height="22"><animate attributeName="width" dur="16s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.0375;0.1000;1" values="0;0;139;139"/></rect></clipPath><clipPath id="b0"><rect x="28" y="94" width="0" height="22"><animate attributeName="width" dur="16s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.1125;0.2000;1" values="0;0;366;366"/></rect></clipPath><clipPath id="a1"><rect x="28" y="128" width="0" height="22"><animate attributeName="width" dur="16s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.2375;0.3000;1" values="0;0;139;139"/></rect></clipPath><clipPath id="b1"><rect x="28" y="150" width="0" height="22"><animate attributeName="width" dur="16s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.3125;0.4000;1" values="0;0;450;450"/></rect></clipPath><clipPath id="a2"><rect x="28" y="184" width="0" height="22"><animate attributeName="width" dur="16s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.4375;0.5000;1" values="0;0;147;147"/></rect></clipPath><clipPath id="b2"><rect x="28" y="206" width="0" height="22"><animate attributeName="width" dur="16s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.5125;0.6000;1" values="0;0;424;424"/></rect></clipPath></defs>
+<rect x="1" y="1" width="898" height="268" rx="10" fill="#0d1117" stroke="#30363d"/>
+<rect x="1" y="1" width="898" height="36" rx="10" fill="#161b22"/>
+<rect x="1" y="26" width="898" height="11" fill="#161b22"/>
+<circle cx="22" cy="19" r="5" fill="#ff5f56"/><circle cx="40" cy="19" r="5" fill="#ffbd2e"/><circle cx="58" cy="19" r="5" fill="#27c93f"/>
+<text class="mono" x="450" y="23" font-size="12" fill="#8b949e" text-anchor="middle">kershey@dev: ~</text>
+<text class="mono" x="28" y="88" font-size="14" fill="#7ee787" clip-path="url(#a0)">$ now --learning</text><text class="mono" x="28" y="110" font-size="14" fill="#e6edf3" clip-path="url(#b0)">React, Node.js, backend development, Docker</text><text class="mono" x="28" y="144" font-size="14" fill="#7ee787" clip-path="url(#a1)">$ now --building</text><text class="mono" x="28" y="166" font-size="14" fill="#e6edf3" clip-path="url(#b1)">web apps, useful tools, personal systems, automations</text><text class="mono" x="28" y="200" font-size="14" fill="#7ee787" clip-path="url(#a2)">$ now --exploring</text><text class="mono" x="28" y="222" font-size="14" fill="#e6edf3" clip-path="url(#b2)">AI workflows, better UI systems, developer tooling</text>
+<text class="mono" x="28" y="256" font-size="14" fill="#7ee787">$</text>
+<rect class="cur" x="44" y="243" width="8" height="16"/>
+</svg>

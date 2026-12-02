@@ -8,13 +8,11 @@
 
 I turn ideas into practical digital products, from web apps and interactive experiences to productivity systems and automation workflows.
 
-## Stack
+<img src="assets/section-stack.svg" alt="Stack" width="100%" />
 
-<img src="https://skillicons.dev/icons?i=js,react,tailwind,supabase,threejs,git,github,figma,vite,docker&perline=10" alt="Tech stack" />
+<img src="assets/stack.svg" alt="JavaScript, React, Tailwind CSS, Supabase, Three.js, Git, GitHub, Figma, Vite, Docker, n8n, APIs, AI Workflows" width="100%" />
 
-`n8n` `APIs` `AI workflows`
-
-## Selected work
+<img src="assets/section-work.svg" alt="Selected work" width="100%" />
 
 <table>
 <tr>
@@ -27,18 +25,12 @@ I turn ideas into practical digital products, from web apps and interactive expe
 </tr>
 </table>
 
-## Currently
+<img src="assets/section-currently.svg" alt="Currently" width="100%" />
 
-**Learning** React, Node.js, backend development, Docker  
-**Building** web apps, useful tools, personal systems, automations  
-**Exploring** AI workflows, better UI systems, developer tooling
+<img src="assets/currently.svg" alt="Learning React, Node.js, backend development, Docker. Building web apps, useful tools, personal systems, automations. Exploring AI workflows, better UI systems, developer tooling." width="100%" />
 
-## Activity
+<img src="assets/section-activity.svg" alt="Activity" width="100%" />
 
 <img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/github-snake.svg" alt="Contribution snake" width="100%" />
 
-<div align="center">
-
-<sub>Turning ideas into useful software, one project at a time.</sub>
-
-</div>
+<img src="assets/footer.svg" alt="Build, learn, improve, repeat" width="100%" />

@@ -31,8 +31,8 @@
 
 <img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/stats.svg" alt="Top languages and GitHub numbers" width="100%" />
 
-<!-- Streak look: use streak-default.svg or streak-aura.svg -->
-<img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/streak-default.svg" alt="Contribution streak" width="100%" />
+<!-- Streak look: streak-aura.svg (evolving aura) or streak-default.svg (plain ring) -->
+<img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/streak-aura.svg" alt="Contribution streak" width="100%" />
 
 <img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/building.svg" alt="Latest public commits" width="100%" />
 

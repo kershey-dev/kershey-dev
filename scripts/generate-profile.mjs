@@ -235,6 +235,7 @@ ${rows || `<text class="sans" x="30" y="84" font-size="13" fill="#8b949e">No rec
 `;
 
 // ---------- streak cards ----------
+if (process.env.STREAK_OVERRIDE) current = Number(process.env.STREAK_OVERRIDE); // preview only
 const fmtDate = (iso) =>
   iso ? new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : "";
 const fmtNum = (n) => Number(n).toLocaleString("en-US");
@@ -244,14 +245,14 @@ const hint = nextLevel ? `next level at ${nextLevel} days` : "max level";
 const frac = Math.min(current, 30) / 30;
 const longestRange = longest ? `${fmtDate(longestStart)} - ${fmtDate(longestEnd)}` : "";
 
-function columns() {
+function columns(numColor = "#e6edf3") {
   return `<g class="row" style="animation-delay:.1s">
-<text class="sans" x="150" y="100" font-size="38" font-weight="700" fill="#e6edf3" text-anchor="middle">${esc(fmtNum(contributions ?? "-"))}</text>
+<text class="sans nm" x="150" y="100" font-size="38" font-weight="700" fill="${numColor}" text-anchor="middle">${esc(fmtNum(contributions ?? "-"))}</text>
 <text class="sans" x="150" y="128" font-size="13" fill="#e6edf3" text-anchor="middle">Total contributions</text>
 <text class="mono" x="150" y="148" font-size="11" fill="#8b949e" text-anchor="middle">past year</text>
 </g>
 <g class="row" style="animation-delay:.3s">
-<text class="sans" x="750" y="100" font-size="38" font-weight="700" fill="#e6edf3" text-anchor="middle">${esc(fmtNum(longest))}</text>
+<text class="sans nm" x="750" y="100" font-size="38" font-weight="700" fill="${numColor}" text-anchor="middle">${esc(fmtNum(longest))}</text>
 <text class="sans" x="750" y="128" font-size="13" fill="#e6edf3" text-anchor="middle">Longest streak</text>
 <text class="mono" x="750" y="148" font-size="11" fill="#8b949e" text-anchor="middle">${esc(longestRange)}</text>
 </g>`;
@@ -274,9 +275,9 @@ const streakDefault = (() => {
 </style>
 <rect x="1" y="1" width="898" height="208" rx="10" fill="#161b22" stroke="#30363d"/>
 ${columns()}
-<circle cx="450" cy="92" r="${r}" fill="none" stroke="#21262d" stroke-width="8"/>
-${current >= 3 ? `<circle class="halo" cx="450" cy="92" r="${r}"/>` : ""}
-<circle class="arc" cx="450" cy="92" r="${r}" fill="none" stroke="${tier}" stroke-width="8" stroke-linecap="round" transform="rotate(-90 450 92)"/>
+<circle cx="450" cy="98" r="${r}" fill="none" stroke="#21262d" stroke-width="8"/>
+${current >= 3 ? `<circle class="halo" cx="450" cy="98" r="${r}"/>` : ""}
+<circle class="arc" cx="450" cy="98" r="${r}" fill="none" stroke="${tier}" stroke-width="8" stroke-linecap="round" transform="rotate(-90 450 98)"/>
 <g class="row" style="animation-delay:.2s">
 <text class="sans" x="450" y="106" font-size="44" font-weight="700" fill="#e6edf3" text-anchor="middle">${current}</text>
 <text class="sans" x="450" y="170" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">Current streak</text>
@@ -287,60 +288,154 @@ ${current >= 3 ? `<circle class="halo" cx="450" cy="92" r="${r}"/>` : ""}
 })();
 
 const streakAura = (() => {
-  const rnd = (seed, i) => { const v = Math.sin(seed * 12.9898 + i * 78.233) * 43758.5453; return v - Math.floor(v); };
-  const flame = (w, h, spikes, seed) => {
-    const pts = [[-w / 2, 0]];
-    for (let i = 0; i <= spikes * 2; i++) {
-      const x = -w / 2 + (w * i) / (spikes * 2);
-      const edge = 1 - (Math.abs(x) / (w / 2)) * 0.55;
-      const tip = i % 2 === 1;
-      pts.push([+x.toFixed(1), tip ? -+(h * (0.55 + 0.45 * rnd(seed, i)) * edge).toFixed(1) : -+(h * 0.25 * edge).toFixed(1)]);
-    }
-    pts.push([w / 2, 0]);
-    return pts.map((p) => p.join(",")).join(" ");
-  };
-  const k = 0.55 + 0.45 * frac;
-  const layers = [
-    [150, 135 * k, 7, 1, "#ff9d00", 0.45, 1.1],
-    [112, 108 * k, 6, 2, "#ffd33d", 0.65, 0.9],
-    [72, 82 * k, 5, 3, "#fff3a0", 0.85, 0.7],
+  // Aura forms. The card plays a power-up through the forms, ending on the current one.
+  const forms = [
+    { min: 0, name: "BASE", c: ["#30363d", "#6e7681", "#c9d1d9"], accent: "#c9d1d9", k: 0.3, sp: 0.6, bolts: 0 },
+    { min: 3, name: "GOLD", c: ["#ff9d00", "#ffd33d", "#fff3a0"], accent: "#ffd33d", k: 0.65, sp: 1.0, bolts: 0 },
+    { min: 7, name: "LONG", c: ["#d1861a", "#ffb02e", "#fff0b3"], accent: "#ffb02e", k: 0.95, sp: 1.6, bolts: 1 },
+    { min: 30, name: "CRIMSON", c: ["#8e1519", "#e5534b", "#ffb3ae"], accent: "#ff7b72", k: 0.9, sp: 0.8, bolts: 2 },
+    { min: 100, name: "BLUE", c: ["#1f6feb", "#58a6ff", "#e6f6ff"], accent: "#79c0ff", k: 1.0, sp: 1.1, bolts: 4 },
   ];
-  const flames = layers
-    .map(([w, h, n, seed, fill, op, dur]) => `<polygon class="fl" points="${flame(w, h, n, seed)}" fill="${fill}" opacity="${op}" style="animation-duration:${dur}s"/>`)
-    .join("\n");
-  const sparks = Array.from({ length: 10 }, (_, i) => {
-    const x = -64 + rnd(7, i) * 128;
-    return `<circle class="sp" cx="${x.toFixed(1)}" cy="0" r="${(1.4 + rnd(9, i) * 1.6).toFixed(1)}" fill="#ffd33d" style="animation-duration:${(2.2 + rnd(11, i) * 2).toFixed(1)}s;animation-delay:-${(rnd(13, i) * 4).toFixed(1)}s"/>`;
-  }).join("\n");
+  let fi = 0;
+  forms.forEach((f, i) => { if (current >= f.min) fi = i; });
+  const final = forms[fi];
+  const next = forms[fi + 1];
+  const progress = next ? (current - final.min) / (next.min - final.min) : 1;
+  const hintAura = next ? `next form: ${next.name} at ${next.min} days` : "max form reached";
+
+  // Timeline: each form shows for STEP seconds, cross-fading; the last one stays.
+  const STEP = 1.8, START = 0.8, FADE = 0.3;
+  const D = +(START + (fi + 1) * STEP + FADE).toFixed(2);
+  const pct = (t) => +((t / D) * 100).toFixed(2);
+
+  const rnd = (seed, i) => { const v = Math.sin(seed * 12.9898 + i * 78.233) * 43758.5453; return v - Math.floor(v); };
+  const CX = 450, CY = 98, R = 56;
+  const burst = (len, spikes, seed) => {
+    const pts = [];
+    const n = spikes * 2;
+    for (let i = 0; i < n; i++) {
+      const th = (i / n) * Math.PI * 2 - Math.PI / 2;
+      // longer to the sides, shorter on top (card edge), shortest at the bottom
+      const up = 0.35 + 0.25 * Math.max(0, -Math.sin(th)) + 0.4 * Math.abs(Math.cos(th));
+      const tip = i % 2 === 0;
+      const rad = R - 2 + (tip ? len * (0.55 + 0.45 * rnd(seed, i)) * up : len * 0.12 * up);
+      pts.push(`${(CX + rad * Math.cos(th)).toFixed(1)},${(CY + rad * Math.sin(th)).toFixed(1)}`);
+    }
+    return pts.join(" ");
+  };
+  const boltPts = [
+    "372,42 360,72 373,72 357,108",
+    "528,36 541,68 527,68 543,104",
+    "326,64 316,90 327,90 313,118",
+    "574,60 585,88 573,88 587,116",
+  ];
+
+  const r = R, C = +(2 * Math.PI * r).toFixed(1);
+  const to = +(C * (1 - Math.max(progress, current ? 0.04 : 0))).toFixed(1);
   const power = current * 1000;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="210" viewBox="0 0 900 210" role="img" aria-label="Contribution streak: ${current} days current, ${longest} days longest, ${contributions} contributions in the past year">
+  const powerOf = (f, last) => (last ? power : Math.max(f.min, 1) * 1000);
+  const lineOf = (f, last) => {
+    const pw = powerOf(f, last);
+    return `${f.name} FORM  /  POWER ${fmtNum(pw)}${pw > 9000 ? "  /  OVER 9000" : ""}`;
+  };
+
+  // one group per form that is passed through
+  let groups = "";
+  let texts = "";
+  let kf = "";
+  for (let j = 0; j <= fi; j++) {
+    const f = forms[j];
+    const last = j === fi;
+    const tin = START + j * STEP;
+    const tout = tin + STEP;
+    kf += last
+      ? `@keyframes fg${j}{0%{opacity:0}${pct(tin)}%{opacity:0}${pct(tin + FADE)}%{opacity:1}100%{opacity:1}}\n`
+      : `@keyframes fg${j}{0%{opacity:0}${pct(tin)}%{opacity:0}${pct(tin + FADE)}%{opacity:1}${pct(tout)}%{opacity:1}${pct(tout + FADE)}%{opacity:0}100%{opacity:0}}\n`;
+
+    const L = 64 * f.k;
+    const layers = [
+      [L, Math.round(22 * f.sp), 1, f.c[0], 0.6, 1.25],
+      [L * 0.78, Math.round(18 * f.sp), 2, f.c[1], 0.7, 0.95],
+      [L * 0.5, Math.round(14 * f.sp), 3, f.c[2], 0.8, 0.75],
+    ];
+    const flames = layers
+      .map(([len, n, seed, fill, op, dur]) => `<polygon class="fl" points="${burst(len, n, seed)}" fill="${fill}" opacity="${op}" style="animation-duration:${dur}s"/>`)
+      .join("\n");
+    const sparkCount = 6 + j * 3;
+    const sparks = Array.from({ length: sparkCount }, (_, i) => {
+      const x = -90 + rnd(7, i) * 180;
+      return `<circle class="sp" cx="${x.toFixed(1)}" cy="0" r="${(1.3 + rnd(9, i) * 1.6).toFixed(1)}" fill="${f.c[1]}" style="animation-duration:${(2.2 + rnd(11, i) * 2).toFixed(1)}s;animation-delay:-${(rnd(13, i) * 4).toFixed(1)}s"/>`;
+    }).join("\n");
+    const bolts = boltPts
+      .slice(0, f.bolts)
+      .map((pts, i) => `<polyline class="bolt" stroke="${f.accent}" points="${pts}" style="animation-delay:-${(i * 1.15).toFixed(2)}s"/>`)
+      .join("\n");
+    const extras = j === 4
+      ? `<circle class="wave" stroke="${f.accent}" cx="${CX}" cy="${CY}" r="${R}"/><g clip-path="url(#top)"><circle class="rot" cx="${CX}" cy="${CY}" r="${R + 40}" fill="none" stroke="${f.accent}" stroke-width="2" stroke-dasharray="4 12" opacity=".6"/></g>`
+      : "";
+    groups += `<g class="fg${last ? " last" : ""}" style="animation-name:fg${j}">
+${extras}
+${flames}
+<g transform="translate(450,56)">
+${sparks}
+</g>
+${bolts}
+</g>
+`;
+    texts += `<text class="mono tx${last ? " last" : ""}" style="animation-name:fg${j}" x="450" y="207" font-size="11" letter-spacing="1" fill="${f.accent}" text-anchor="middle">${esc(lineOf(f, last))}</text>\n`;
+  }
+
+  // color changes for the ring, the side numbers and the card border
+  const colorKf = (name, prop, pick) => {
+    let s = `@keyframes ${name}{0%{${prop}:${pick(forms[0])}}`;
+    for (let j = 1; j <= fi; j++) {
+      const t = START + j * STEP;
+      s += `${pct(t)}%{${prop}:${pick(forms[j - 1])}}${pct(t + FADE)}%{${prop}:${pick(forms[j])}}`;
+    }
+    return s + `100%{${prop}:${pick(final)}}}\n`;
+  };
+  kf += colorKf("accS", "stroke", (f) => f.accent);
+  kf += colorKf("accF", "fill", (f) => f.accent);
+  kf += colorKf("bdS", "stroke", (f) => f.c[0]);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="230" viewBox="0 0 900 230" role="img" aria-label="Contribution streak: ${current} days current (${final.name} form), ${longest} days longest, ${contributions} contributions in the past year">
 <style>
   .mono{font-family:${MONO}}
   .sans{font-family:${SANS}}
   .row{opacity:0;animation:rise .6s ease-out forwards}
-  .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1s ease-in-out infinite alternate}
+  .hint{opacity:0;animation:rise .6s ease-out ${D}s forwards}
+  .fg,.tx{opacity:0;animation-duration:${D}s;animation-timing-function:linear;animation-fill-mode:forwards}
+  .fl{transform-box:view-box;transform-origin:450px 98px;animation:flick 1s ease-in-out infinite alternate}
   .sp{animation:spark 3s linear infinite;opacity:0}
-  .bolt{fill:none;stroke:#ffd33d;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;opacity:0;animation:zap 4.5s steps(1) infinite}
-  .bolt2{animation-delay:-2.1s}
+  .bolt{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;opacity:0;animation:zap 4.6s steps(1) infinite}
+  .arc{stroke-dasharray:${C};stroke-dashoffset:${C};animation:draw ${D}s ease-out forwards,accS ${D}s linear forwards}
+  .bd{animation:bdS ${D}s linear forwards}
+  .nm{animation:accF ${D}s linear forwards}
+  .rot{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+  .wave{fill:none;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:wave 2.6s ease-out infinite}
   @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  @keyframes flick{0%{transform:scale(1,.88) skewX(-2deg)}100%{transform:scale(1.06,1.08) skewX(2deg)}}
-  @keyframes spark{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-120px)}}
+  @keyframes flick{0%{transform:scale(.95,.9)}100%{transform:scale(1.05,1.08)}}
+  @keyframes spark{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-130px)}}
   @keyframes zap{0%,100%{opacity:0}4%{opacity:1}7%{opacity:0}10%{opacity:1}13%{opacity:0}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}.sp,.bolt{display:none}}
+  @keyframes draw{to{stroke-dashoffset:${to}}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes wave{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+${kf}  @media (prefers-reduced-motion:reduce){*{animation:none!important}.fg,.tx,.hint,.row{opacity:1!important}.fg:not(.last),.tx:not(.last){display:none}.sp,.bolt,.wave{display:none}.arc{stroke-dashoffset:${to}!important}}
 </style>
-<rect x="1" y="1" width="898" height="208" rx="10" fill="#0d1117" stroke="#5a4a12"/>
-${columns()}
-<g transform="translate(450,148)">
-${flames}
-${sparks}
-</g>
-<polyline class="bolt" points="372,40 362,70 374,70 360,104"/>
-<polyline class="bolt bolt2" points="528,34 540,66 527,66 542,100"/>
+<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#161b22"/></pattern><clipPath id="top"><rect x="0" y="0" width="900" height="150"/></clipPath></defs>
+<rect class="bd" x="1" y="1" width="898" height="228" rx="10" fill="#0d1117" stroke="${final.c[0]}"/>
+<rect x="1" y="1" width="898" height="228" rx="10" fill="url(#g)"/>
+${columns(final.accent)}
+${groups}
+<circle cx="450" cy="98" r="${r}" fill="#0d1117"/>
+<circle cx="450" cy="98" r="${r}" fill="none" stroke="#21262d" stroke-width="8"/>
+<circle class="arc" cx="450" cy="98" r="${r}" fill="none" stroke="${final.accent}" stroke-width="8" stroke-linecap="round" transform="rotate(-90 450 98)"/>
 <g class="row" style="animation-delay:.2s">
-<text class="sans" x="450" y="118" font-size="50" font-weight="800" fill="#fff7c2" stroke="#0d1117" stroke-width="7" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">${current}</text>
-<text class="sans" x="450" y="172" font-size="13" font-weight="600" fill="#ffd33d" text-anchor="middle">Current streak</text>
-<text class="mono" x="450" y="192" font-size="11" fill="#c9a227" text-anchor="middle">POWER LEVEL ${esc(fmtNum(power))}${power > 9000 ? "  /  OVER 9000" : ""}</text>
+<text class="sans" x="450" y="110" font-size="44" font-weight="800" fill="#ffffff" text-anchor="middle">${current}</text>
+<text class="mono" x="450" y="130" font-size="10" letter-spacing="2" fill="#8b949e" text-anchor="middle">${current === 1 ? "DAY" : "DAYS"}</text>
+<text class="sans" x="450" y="190" font-size="13" font-weight="600" fill="#e6edf3" text-anchor="middle">Current streak</text>
 </g>
+${texts}<text class="mono hint" x="450" y="223" font-size="10" fill="#6e7681" text-anchor="middle">${esc(hintAura)}</text>
 </svg>
 `;
 })();

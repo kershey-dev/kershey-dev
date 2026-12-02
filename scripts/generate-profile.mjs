@@ -240,7 +240,10 @@ const AURA_FORMS = [
   { min: 3, name: "GOLD", c: ["#ff9d00", "#ffd33d", "#fff3a0"], accent: "#ffd33d", k: 0.65, sp: 1.0, bolts: 0 },
   { min: 7, name: "LONG", c: ["#d1861a", "#ffb02e", "#fff0b3"], accent: "#ffb02e", k: 0.95, sp: 1.6, bolts: 1 },
   { min: 30, name: "CRIMSON", c: ["#8e1519", "#e5534b", "#ffb3ae"], accent: "#ff7b72", k: 0.9, sp: 0.8, bolts: 2 },
-  { min: 100, name: "BLUE", c: ["#1f6feb", "#58a6ff", "#e6f6ff"], accent: "#79c0ff", k: 1.0, sp: 1.1, bolts: 4 },
+  { min: 60, name: "VIOLET", c: ["#6e40c9", "#a371f7", "#e2d1ff"], accent: "#d2a8ff", k: 0.95, sp: 0.9, bolts: 3 },
+  { min: 100, name: "BLUE", c: ["#1f6feb", "#58a6ff", "#e6f6ff"], accent: "#79c0ff", k: 1.0, sp: 1.1, bolts: 4, extra: 1 },
+  { min: 200, name: "SILVER", c: ["#6e7681", "#c9d1d9", "#ffffff"], accent: "#e6edf3", k: 1.0, sp: 1.3, bolts: 4, extra: 2 },
+  { min: 365, name: "PRISM", c: ["#f778ba", "#58a6ff", "#7ee787"], accent: "#ffffff", k: 1.0, sp: 1.4, bolts: 4, extra: 3, ring: ["#f778ba", "#58a6ff", "#7ee787"] },
 ];
 const formIndexFor = (n) => {
   let i = 0;
@@ -326,7 +329,7 @@ const streakAura = (() => {
   const hintAura = next ? `next form: ${next.name} at ${next.min} days` : "max form reached";
 
   // Timeline: each form shows for STEP seconds, cross-fading; the last one stays.
-  const STEP = 1.8, START = 0.8, FADE = 0.3;
+  const STEP = 1.5, START = 0.8, FADE = 0.3;
   const D = +(START + (fi + 1) * STEP + FADE).toFixed(2);
   const pct = (t) => +((t / D) * 100).toFixed(2);
 
@@ -392,9 +395,12 @@ const streakAura = (() => {
       .slice(0, f.bolts)
       .map((pts, i) => `<polyline class="bolt" stroke="${f.accent}" points="${pts}" style="animation-delay:-${(i * 1.15).toFixed(2)}s"/>`)
       .join("\n");
-    const extras = j === 4
-      ? `<circle class="wave" stroke="${f.accent}" cx="${CX}" cy="${CY}" r="${R}"/><g clip-path="url(#top)"><circle class="rot" cx="${CX}" cy="${CY}" r="${R + 40}" fill="none" stroke="${f.accent}" stroke-width="2" stroke-dasharray="4 12" opacity=".6"/></g>`
-      : "";
+    const ex = f.extra || 0;
+    let extras = "";
+    if (ex >= 1) extras += `<circle class="wave" stroke="${f.accent}" cx="${CX}" cy="${CY}" r="${R}"/>`;
+    if (ex === 1 || ex === 2) extras += `<g clip-path="url(#top)"><circle class="rot" cx="${CX}" cy="${CY}" r="${R + 40}" fill="none" stroke="${f.accent}" stroke-width="2" stroke-dasharray="4 12" opacity=".6"/></g>`;
+    if (ex === 2) extras += `<g clip-path="url(#top)"><circle class="rot2" cx="${CX}" cy="${CY}" r="${R + 52}" fill="none" stroke="${f.accent}" stroke-width="1.5" stroke-dasharray="2 10" opacity=".5"/></g>`;
+    if (ex === 3) f.ring.forEach((col, k) => { extras += `<g clip-path="url(#top)"><circle class="${k % 2 ? "rot2" : "rot"}" cx="${CX}" cy="${CY}" r="${R + 38 + k * 7}" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="10 24" stroke-dashoffset="${k * 11}" opacity=".85"/></g>`; });
     groups += `<g class="fg${last ? " last" : ""}" style="animation-name:fg${j}">
 ${extras}
 ${flames}
@@ -434,6 +440,7 @@ ${bolts}
   .bd{animation:bdS ${D}s linear forwards}
   .nm{animation:accF ${D}s linear forwards}
   .rot{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+  .rot2{transform-box:fill-box;transform-origin:center;animation:spin 20s linear infinite reverse}
   .wave{fill:none;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:wave 2.6s ease-out infinite}
   @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   @keyframes flick{0%{transform:scale(.95,.9)}100%{transform:scale(1.05,1.08)}}
@@ -610,7 +617,7 @@ ${HTOKENS.map(([t, x, y, d, delay]) => `<text class="mono tk" x="${x}" y="${y}" 
   <circle r="5" fill="#3fb950"><animateMotion dur="14s" begin="-7s" repeatCount="indefinite" path="${hcirc(92)}"/></circle>
   <circle r="6" fill="#f0883e"><animateMotion dur="22s" repeatCount="indefinite" path="${hcirc(124)}"/></circle>
   <circle r="4" fill="#e6edf3"><animateMotion dur="22s" begin="-11s" repeatCount="indefinite" path="${hcirc(124)}"/></circle>
-  ${hf.name === "BLUE" ? `<circle class="wave" cx="${hcx}" cy="${hcy}" r="${hR}"/>` : ""}
+  ${(hf.extra || 0) >= 1 ? `<circle class="wave" cx="${hcx}" cy="${hcy}" r="${hR}"/>` : ""}
   ${hFlames}
   <g class="core">
     <circle cx="${hcx}" cy="${hcy}" r="${hR}" fill="#161b22" stroke="${hf.accent}" stroke-width="2"/>

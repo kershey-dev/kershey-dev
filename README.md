@@ -8,13 +8,25 @@
 
 </div>
 
-<img src="assets/about.svg" alt="I turn ideas into practical digital products: web apps and interactive experiences, productivity systems, automation workflows." width="100%" />
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/about-mobile.svg" />
+  <img src="assets/about.svg" alt="I turn ideas into practical digital products: web apps and interactive experiences, productivity systems, automation workflows." width="100%" />
+</picture>
 
-<img src="assets/section-stack.svg" alt="Stack" width="100%" />
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/section-stack-mobile.svg" />
+  <img src="assets/section-stack.svg" alt="Stack" width="100%" />
+</picture>
 
-<img src="assets/stack.svg" alt="JavaScript, React, Tailwind CSS, Supabase, Three.js, Git, GitHub, Figma, Vite, Docker, n8n, APIs, AI Workflows" width="100%" />
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/stack-mobile.svg" />
+  <img src="assets/stack.svg" alt="JavaScript, React, Tailwind CSS, Supabase, Three.js, Git, GitHub, Figma, Vite, Docker, n8n, APIs, AI Workflows" width="100%" />
+</picture>
 
-<img src="assets/section-work.svg" alt="Selected work" width="100%" />
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/section-work-mobile.svg" />
+  <img src="assets/section-work.svg" alt="Selected work" width="100%" />
+</picture>
 
 <div align="center">
 <img src="assets/project-xillafit.svg" alt="XillaFit" width="408" />
@@ -23,18 +35,36 @@
 <img src="assets/project-automation-lab.svg" alt="Automation Lab" width="408" />
 </div>
 
-<img src="assets/section-currently.svg" alt="Currently" width="100%" />
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/section-currently-mobile.svg" />
+  <img src="assets/section-currently.svg" alt="Currently" width="100%" />
+</picture>
 
-<img src="assets/currently.svg" alt="Learning React, Node.js, backend development, Docker. Building web apps, useful tools, personal systems, automations. Exploring AI workflows, better UI systems, developer tooling." width="100%" />
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/currently-mobile.svg" />
+  <img src="assets/currently.svg" alt="Learning React, Node.js, backend development, Docker. Building web apps, useful tools, personal systems, automations. Exploring AI workflows, better UI systems, developer tooling." width="100%" />
+</picture>
 
-<img src="assets/section-activity.svg" alt="Activity" width="100%" />
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/section-activity-mobile.svg" />
+  <img src="assets/section-activity.svg" alt="Activity" width="100%" />
+</picture>
 
-<img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/player.svg" alt="Player card: level, XP and achievements" width="100%" />
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/player-mobile.svg" />
+  <img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/player.svg" alt="Player card: level, XP and achievements" width="100%" />
+</picture>
 
-<img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/stats.svg" alt="Top languages and GitHub numbers" width="100%" />
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/stats-mobile.svg" />
+  <img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/stats.svg" alt="Top languages and GitHub numbers" width="100%" />
+</picture>
 
 <!-- Streak look: streak-aura.svg (evolving aura) or streak-default.svg (plain ring) -->
-<img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/streak-aura.svg" alt="Contribution streak" width="100%" />
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/streak-aura-mobile.svg" />
+  <img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/streak-aura.svg" alt="Contribution streak" width="100%" />
+</picture>
 
 <img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/building.svg" alt="Latest public commits" width="100%" />
 

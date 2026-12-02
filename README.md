@@ -2,9 +2,9 @@
 
 <img src="assets/header.svg" alt="Kershey - Web Developer, Builder, BSIT Student" width="100%" />
 
-<a href="#"><img src="assets/btn-portfolio.svg" alt="Portfolio" /></a>
-<a href="#"><img src="assets/btn-linkedin.svg" alt="LinkedIn" /></a>
-<a href="#"><img src="assets/btn-email.svg" alt="Email" /></a>
+<a href="https://kersheytumbagahan.com"><img src="assets/btn-portfolio.svg" alt="Portfolio" /></a>
+<a href="https://www.linkedin.com/in/kersheytumbagahan/"><img src="assets/btn-linkedin.svg" alt="LinkedIn" /></a>
+<a href="mailto:kershey.dev@gmail.com"><img src="assets/btn-email.svg" alt="Email" /></a>
 
 </div>
 
@@ -32,6 +32,10 @@
 <img src="assets/currently.svg" alt="Learning React, Node.js, backend development, Docker. Building web apps, useful tools, personal systems, automations. Exploring AI workflows, better UI systems, developer tooling." width="100%" />
 
 <img src="assets/section-activity.svg" alt="Activity" width="100%" />
+
+<img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/stats.svg" alt="Top languages and GitHub numbers" width="100%" />
+
+<img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/building.svg" alt="Latest public commits" width="100%" />
 
 <img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/github-snake.svg" alt="Contribution snake" width="100%" />
 

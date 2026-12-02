@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200" role="img" aria-label="Kershey - Web Developer, Builder, BSIT Student">
+<style>
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}
+  .sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+  .prompt{fill:#8b949e;font-size:14px;opacity:0;animation:in .6s ease-out .1s forwards}
+  .name{fill:#e6edf3;font-size:60px;font-weight:700;opacity:0;animation:up .8s ease-out .4s forwards}
+  .role{fill:#58a6ff;font-size:22px;opacity:0;animation:cycle 12s infinite}
+  .cursor{fill:#58a6ff;animation:blink 1s steps(1) infinite}
+  .loop{fill:#8b949e;font-size:13px;opacity:0;animation:in .8s ease-out 1.2s forwards}
+  .dot{fill:#3fb950;animation:pulse 2s ease-in-out infinite}
+  @keyframes in{to{opacity:1}}
+  @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes cycle{0%{opacity:0;transform:translateY(8px)}4%{opacity:1;transform:none}22%{opacity:1;transform:none}26%{opacity:0;transform:translateY(-8px)}100%{opacity:0}}
+  @keyframes blink{0%,50%{opacity:1}50.01%,100%{opacity:0}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}.role:not(.r0){display:none}}
+</style>
+<rect width="900" height="200" rx="10" fill="#0d1117"/>
+<text class="mono prompt" x="40" y="42">~/kershey-dev $ whoami</text>
+<circle class="dot" cx="760" cy="38" r="4"/>
+<text class="mono prompt" x="772" y="42" fill="#8b949e">Philippines</text>
+<text class="sans name" x="40" y="105">Kershey</text>
+<text class="mono role r0" x="42" y="146" style="animation-delay:0s">Web Developer</text>
+<text class="mono role r1" x="42" y="146" style="animation-delay:3s">Builder</text>
+<text class="mono role r2" x="42" y="146" style="animation-delay:6s">BSIT Student</text>
+<text class="mono role r3" x="42" y="146" style="animation-delay:9s">UI/UX + Automation</text>
+<text class="mono loop" x="42" y="180">build &#8594; learn &#8594; improve &#8594; repeat</text>
+</svg>

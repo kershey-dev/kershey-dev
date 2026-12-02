@@ -1,249 +1,43 @@
 <div align="center">
 
-# Kershey
-
-**Web Developer · Builder · BSIT Student**
-
-`build → learn → improve → repeat`
-
-<br>
+<img src="assets/header.svg" alt="Kershey - Web Developer, Builder, BSIT Student" width="100%" />
 
 [Portfolio](#) · [LinkedIn](#) · [Email](#)
 
 </div>
 
----
+I turn ideas into practical digital products, from web apps and interactive experiences to productivity systems and automation workflows.
 
-## 01 / WHOAMI
+## Stack
 
-```json
-{
-  "name": "Kershey",
-  "location": "Philippines",
-  "role": "Web Developer · BSIT Student",
-  "focus": ["Web Development", "UI/UX", "Automation"],
-  "mindset": "Learning by building",
-  "status": "Always a student."
-}
-```
+<img src="https://skillicons.dev/icons?i=js,react,tailwind,supabase,threejs,git,github,figma,vite,docker&perline=10" alt="Tech stack" />
 
-I enjoy turning ideas into practical digital products — from web applications and interactive experiences to productivity systems and automation workflows.
+`n8n` `APIs` `AI workflows`
 
----
-
-## 02 / TOOLBOX
-
-<div align="center">
-
-<img
-  src="https://skillicons.dev/icons?i=js,react,tailwind,supabase,threejs,git,github,figma,vite,docker&perline=10"
-  alt="Tech Stack"
-/>
-
-<br><br>
-
-<img
-  src="https://img.shields.io/badge/n8n-161B22?style=flat-square&logo=n8n&logoColor=FF6D5A"
-  alt="n8n"
-/>
-
-<img
-  src="https://img.shields.io/badge/Docker-161B22?style=flat-square&logo=docker&logoColor=2496ED"
-  alt="Docker"
-/>
-
-<img
-  src="https://img.shields.io/badge/APIs-161B22?style=flat-square&logo=fastapi&logoColor=58A6FF"
-  alt="APIs"
-/>
-
-<img
-  src="https://img.shields.io/badge/AI%20Workflows-161B22?style=flat-square&logo=openai&logoColor=E6EDF3"
-  alt="AI Workflows"
-/>
-
-</div>
-
-<br>
-
-```txt
-frontend    JavaScript · React · Tailwind CSS
-backend     Supabase
-creative    Three.js · Figma
-workflow    Git · GitHub · Vite
-automation  n8n · APIs · AI-assisted workflows
-tools       Docker
-```
-
----
-
-## 03 / SELECTED WORK
+## Selected work
 
 <table>
 <tr>
-
-<td width="50%" valign="top">
-
-### 01 / XillaFit
-
-**3D clothing customization and production management platform**
-
-`React` `Three.js` `Supabase` `Tailwind CSS`
-
-- Interactive 3D clothing preview
-- Custom apparel design workflow
-- Order & production management
-- Inventory & delivery tracking
-
-[View Project →](#)
-
-</td>
-
-<td width="50%" valign="top">
-
-### 02 / Habit Stack
-
-**A productivity system designed around execution, not just tracking**
-
-`React` `JavaScript` `Supabase`
-
-- Habit planning
-- Focus sessions
-- Productivity tracking
-- Progress insights
-
-[View Project →](#)
-
-</td>
-
+<td width="50%"><img src="assets/project-xillafit.svg" alt="XillaFit" width="100%" /></td>
+<td width="50%"><img src="assets/project-habit-stack.svg" alt="Habit Stack" width="100%" /></td>
 </tr>
-
 <tr>
-
-<td width="50%" valign="top">
-
-### 03 / Consultation System
-
-**Digital consultation workflow for advisers and student capstone groups**
-
-`Web App` `Scheduling` `Documents`
-
-- Consultation booking
-- Revision tracking
-- Document comparison
-- Group progress management
-
-[View Project →](#)
-
-</td>
-
-<td width="50%" valign="top">
-
-### 04 / Automation Lab
-
-**Small tools and workflows built to reduce repetitive work**
-
-`n8n` `APIs` `AI Workflows` `Docker`
-
-- Workflow automation
-- API integrations
-- AI-assisted systems
-- Developer productivity experiments
-
-[View Projects →](#)
-
-</td>
-
+<td width="50%"><img src="assets/project-consultation-system.svg" alt="Consultation System" width="100%" /></td>
+<td width="50%"><img src="assets/project-automation-lab.svg" alt="Automation Lab" width="100%" /></td>
 </tr>
 </table>
 
----
+## Currently
 
-## 04 / CURRENTLY
+**Learning** React, Node.js, backend development, Docker  
+**Building** web apps, useful tools, personal systems, automations  
+**Exploring** AI workflows, better UI systems, developer tooling
 
-<table>
+## Activity
 
-<tr>
-
-<td width="33%" valign="top">
-
-### LEARNING
-
-`React`  
-`Node.js`  
-`Backend Development`  
-`Docker`
-
-</td>
-
-<td width="33%" valign="top">
-
-### BUILDING
-
-`Web Apps`  
-`Useful Tools`  
-`Personal Systems`  
-`Automations`
-
-</td>
-
-<td width="33%" valign="top">
-
-### EXPLORING
-
-`AI Workflows`  
-`Better UI Systems`  
-`Automation`  
-`Developer Tooling`
-
-</td>
-
-</tr>
-
-</table>
-
-> turning knowledge into useful products.
-
----
-
-## 05 / ACTIVITY
+<img src="https://raw.githubusercontent.com/kershey-dev/kershey-dev/output/github-snake.svg" alt="Contribution snake" width="100%" />
 
 <div align="center">
-
-<img
-  src="https://streak-stats.demolab.com?user=kershey-dev&theme=github-dark-blue&hide_border=true&border_radius=8&ring=58A6FF&fire=58A6FF&currStreakLabel=58A6FF&sideNums=E6EDF3&currStreakNum=E6EDF3&sideLabels=8B949E&dates=6E7681&timezone=Asia/Manila&v=20260929"
-  alt="GitHub Streak"
-  width="82%"
-/>
-
-<br><br>
-
-`consistency > intensity`
-
-</div>
-
----
-
-## 06 / DEV.LOG
-
-```txt
-> latest
-
-React        → building better interfaces
-Node.js      → learning backend development
-n8n          → automating repetitive work
-Docker       → learning cleaner dev environments
-AI Workflows → exploring smarter ways to build
-
-> same goal.
-> better versions.
-```
-
----
-
-<div align="center">
-
-### BUILD / LEARN / IMPROVE / REPEAT
 
 <sub>Turning ideas into useful software, one project at a time.</sub>
 

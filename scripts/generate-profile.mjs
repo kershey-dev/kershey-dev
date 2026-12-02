@@ -330,8 +330,10 @@ const streakAura = (() => {
   const hintAura = next ? `next form: ${next.name} at ${next.min} days` : "max form reached";
 
   // Timeline: each form shows for STEP seconds, cross-fading; the last one stays.
-  const STEP = 1.5, START = 0.8, FADE = 0.3;
-  const D = +(START + (fi + 1) * STEP + FADE).toFixed(2);
+  const STEP = 1.5, START = 0, FADE = 0.3, HOLD = 8;
+  // One loop: climb through the forms, hold the current one, then start again.
+  const CLIMB = +(START + (fi + 1) * STEP).toFixed(2);
+  const D = +(CLIMB + HOLD).toFixed(2);
   const pct = (t) => +((t / D) * 100).toFixed(2);
 
   const rnd = (seed, i) => { const v = Math.sin(seed * 12.9898 + i * 78.233) * 43758.5453; return v - Math.floor(v); };
@@ -375,7 +377,9 @@ const streakAura = (() => {
     const tin = START + j * STEP;
     const tout = tin + STEP;
     kf += last
-      ? `@keyframes fg${j}{0%{opacity:0}${pct(tin)}%{opacity:0}${pct(tin + FADE)}%{opacity:1}100%{opacity:1}}\n`
+      ? (fi === 0
+          ? `@keyframes fg0{from{opacity:1}to{opacity:1}}\n`
+          : `@keyframes fg${j}{0%{opacity:0}${pct(tin)}%{opacity:0}${pct(tin + FADE)}%{opacity:1}${pct(D - FADE)}%{opacity:1}100%{opacity:0}}\n`)
       : `@keyframes fg${j}{0%{opacity:0}${pct(tin)}%{opacity:0}${pct(tin + FADE)}%{opacity:1}${pct(tout)}%{opacity:1}${pct(tout + FADE)}%{opacity:0}100%{opacity:0}}\n`;
 
     const L = 64 * f.k;
@@ -421,7 +425,7 @@ ${bolts}
       const t = START + j * STEP;
       s += `${pct(t)}%{${prop}:${pick(forms[j - 1])}}${pct(t + FADE)}%{${prop}:${pick(forms[j])}}`;
     }
-    return s + `100%{${prop}:${pick(final)}}}\n`;
+    return s + `${pct(D - FADE)}%{${prop}:${pick(final)}}100%{${prop}:${pick(forms[0])}}}\n`;
   };
   kf += colorKf("accS", "stroke", (f) => f.accent);
   kf += colorKf("accF", "fill", (f) => f.accent);
@@ -432,14 +436,14 @@ ${bolts}
   .mono{font-family:${MONO}}
   .sans{font-family:${SANS}}
   .row{opacity:0;animation:rise .6s ease-out forwards}
-  .hint{opacity:0;animation:rise .6s ease-out ${D}s forwards}
-  .fg,.tx{opacity:0;animation-duration:${D}s;animation-timing-function:linear;animation-fill-mode:forwards}
+  .hint{opacity:0;animation:rise .6s ease-out ${CLIMB}s forwards}
+  .fg,.tx{opacity:0;animation-duration:${D}s;animation-timing-function:linear;animation-iteration-count:infinite}
   .fl{transform-box:view-box;transform-origin:450px 98px;animation:flick 1s ease-in-out infinite alternate}
   .sp{animation:spark 3s linear infinite;opacity:0}
   .bolt{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;opacity:0;animation:zap 4.6s steps(1) infinite}
-  .arc{stroke-dasharray:${C};stroke-dashoffset:${C};animation:draw ${D}s ease-out forwards,accS ${D}s linear forwards}
-  .bd{animation:bdS ${D}s linear forwards}
-  .nm{animation:accF ${D}s linear forwards}
+  .arc{stroke-dasharray:${C};stroke-dashoffset:${C};animation:draw ${CLIMB}s ease-out forwards,accS ${D}s linear infinite}
+  .bd{animation:bdS ${D}s linear infinite}
+  .nm{animation:accF ${D}s linear infinite}
   .rot{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
   .rot2{transform-box:fill-box;transform-origin:center;animation:spin 20s linear infinite reverse}
   .wave{fill:none;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:wave 2.6s ease-out infinite}

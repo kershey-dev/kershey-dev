@@ -234,6 +234,34 @@ ${rows || `<text class="sans" x="30" y="84" font-size="13" fill="#8b949e">No rec
 </svg>
 `;
 
+// ---------- shared aura helpers (used by the streak card, player card and header) ----------
+const AURA_FORMS = [
+  { min: 0, name: "BASE", c: ["#30363d", "#6e7681", "#c9d1d9"], accent: "#c9d1d9", k: 0.3, sp: 0.6, bolts: 0 },
+  { min: 3, name: "GOLD", c: ["#ff9d00", "#ffd33d", "#fff3a0"], accent: "#ffd33d", k: 0.65, sp: 1.0, bolts: 0 },
+  { min: 7, name: "LONG", c: ["#d1861a", "#ffb02e", "#fff0b3"], accent: "#ffb02e", k: 0.95, sp: 1.6, bolts: 1 },
+  { min: 30, name: "CRIMSON", c: ["#8e1519", "#e5534b", "#ffb3ae"], accent: "#ff7b72", k: 0.9, sp: 0.8, bolts: 2 },
+  { min: 100, name: "BLUE", c: ["#1f6feb", "#58a6ff", "#e6f6ff"], accent: "#79c0ff", k: 1.0, sp: 1.1, bolts: 4 },
+];
+const formIndexFor = (n) => {
+  let i = 0;
+  AURA_FORMS.forEach((f, k) => { if (n >= f.min) i = k; });
+  return i;
+};
+const rndT = (seed, i) => { const v = Math.sin(seed * 12.9898 + i * 78.233) * 43758.5453; return v - Math.floor(v); };
+// Flame burst polygon around a circle at (cx, cy) with radius R.
+const radialBurst = (cx, cy, R, len, spikes, seed) => {
+  const pts = [];
+  const n = spikes * 2;
+  for (let i = 0; i < n; i++) {
+    const th = (i / n) * Math.PI * 2 - Math.PI / 2;
+    const up = 0.7 + 0.3 * Math.max(0, -Math.sin(th));
+    const tip = i % 2 === 0;
+    const rad = R - 2 + (tip ? len * (0.55 + 0.45 * rndT(seed, i)) * up : len * 0.12 * up);
+    pts.push(`${(cx + rad * Math.cos(th)).toFixed(1)},${(cy + rad * Math.sin(th)).toFixed(1)}`);
+  }
+  return pts.join(" ");
+};
+
 // ---------- streak cards ----------
 if (process.env.STREAK_OVERRIDE) current = Number(process.env.STREAK_OVERRIDE); // preview only
 const fmtDate = (iso) =>
@@ -289,13 +317,7 @@ ${current >= 3 ? `<circle class="halo" cx="450" cy="98" r="${r}"/>` : ""}
 
 const streakAura = (() => {
   // Aura forms. The card plays a power-up through the forms, ending on the current one.
-  const forms = [
-    { min: 0, name: "BASE", c: ["#30363d", "#6e7681", "#c9d1d9"], accent: "#c9d1d9", k: 0.3, sp: 0.6, bolts: 0 },
-    { min: 3, name: "GOLD", c: ["#ff9d00", "#ffd33d", "#fff3a0"], accent: "#ffd33d", k: 0.65, sp: 1.0, bolts: 0 },
-    { min: 7, name: "LONG", c: ["#d1861a", "#ffb02e", "#fff0b3"], accent: "#ffb02e", k: 0.95, sp: 1.6, bolts: 1 },
-    { min: 30, name: "CRIMSON", c: ["#8e1519", "#e5534b", "#ffb3ae"], accent: "#ff7b72", k: 0.9, sp: 0.8, bolts: 2 },
-    { min: 100, name: "BLUE", c: ["#1f6feb", "#58a6ff", "#e6f6ff"], accent: "#79c0ff", k: 1.0, sp: 1.1, bolts: 4 },
-  ];
+  const forms = AURA_FORMS;
   let fi = 0;
   forms.forEach((f, i) => { if (current >= f.min) fi = i; });
   const final = forms[fi];
@@ -440,11 +462,178 @@ ${texts}<text class="mono hint" x="450" y="223" font-size="10" fill="#6e7681" te
 `;
 })();
 
+// ---------- player card ----------
+const xp = contributions ?? 0;
+const level = Math.max(1, Math.floor(Math.sqrt(xp / 20)));
+const xpFloor = 20 * level * level;
+const xpNext = 20 * (level + 1) * (level + 1);
+const xpPct = Math.min(1, Math.max(0, (xp - xpFloor) / (xpNext - xpFloor)));
+const TITLES = [[0, "NOVICE"], [5, "APPRENTICE"], [10, "BUILDER"], [15, "VETERAN"], [20, "MASTER"]];
+const title = TITLES.filter(([m]) => level >= m).pop()[1];
+const pForm = AURA_FORMS[formIndexFor(current)];
+
+const badgeDefs = [
+  { label: "30-day streak", have: Math.max(longest, current), need: 30, icon: "flame" },
+  { label: "100-day streak", have: Math.max(longest, current), need: 100, icon: "flame" },
+  { label: "365-day streak", have: Math.max(longest, current), need: 365, icon: "flame" },
+  { label: "2,000 contributions", have: xp, need: 2000, icon: "bars" },
+  { label: "3,000 contributions", have: xp, need: 3000, icon: "bars" },
+  { label: "10 repositories", have: repos.length, need: 10, icon: "stack" },
+];
+const iconSvg = (kind, color) => {
+  if (kind === "flame")
+    return `<polygon points="11,1 4,11 9,11 8,19 16,8 11,8" fill="${color}" stroke="${color}" stroke-width="1" stroke-linejoin="round" transform="translate(-10,-10)"/>`;
+  if (kind === "bars")
+    return `<g transform="translate(-10,-10)" fill="${color}"><rect x="2" y="10" width="4" height="8" rx="1"/><rect x="8" y="5" width="4" height="13" rx="1"/><rect x="14" y="1" width="4" height="17" rx="1"/></g>`;
+  return `<g transform="translate(-10,-10)" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"><polygon points="10,2 18,6 10,10 2,6"/><polyline points="2,10 10,14 18,10"/><polyline points="2,14 10,18 18,14"/></g>`;
+};
+const tiles = badgeDefs
+  .map((b, i) => {
+    const col = i % 3, row = Math.floor(i / 3);
+    const x = 520 + col * 124, y = 30 + row * 84;
+    const got = b.have >= b.need;
+    const color = got ? pForm.accent : "#6e7681";
+    const frac = Math.min(1, b.have / b.need);
+    const sub = got ? "unlocked" : `${fmtNum(Math.min(b.have, b.need))} / ${fmtNum(b.need)}`;
+    return `<g class="pop" style="animation-delay:${0.4 + i * 0.12}s">
+<rect x="${x}" y="${y}" width="112" height="72" rx="8" fill="#161b22" stroke="${got ? pForm.accent : "#30363d"}" stroke-opacity="${got ? 0.7 : 1}"/>
+<g transform="translate(${x + 20},${y + 24})">${iconSvg(b.icon, color)}</g>
+<text class="sans" x="${x + 40}" y="${y + 22}" font-size="11" font-weight="600" fill="${got ? "#e6edf3" : "#8b949e"}">${esc(b.label.split(" ")[0])}</text>
+<text class="sans" x="${x + 40}" y="${y + 36}" font-size="10" fill="#8b949e">${esc(b.label.split(" ").slice(1).join(" "))}</text>
+<text class="mono" x="${x + 10}" y="${y + 56}" font-size="10" fill="${got ? pForm.accent : "#6e7681"}">${esc(sub)}</text>
+${got ? "" : `<rect x="${x + 10}" y="${y + 62}" width="92" height="3" rx="1.5" fill="#21262d"/><rect x="${x + 10}" y="${y + 62}" width="${(92 * frac).toFixed(1)}" height="3" rx="1.5" fill="#6e7681"/>`}
+</g>`;
+  })
+  .join("\n");
+
+const player = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200" role="img" aria-label="Player card: level ${level} ${title}, ${fmtNum(xp)} XP, ${current} day streak">
+<style>
+  .mono{font-family:${MONO}}
+  .sans{font-family:${SANS}}
+  .pop{opacity:0;animation:pop .5s ease-out forwards}
+  .row{opacity:0;animation:rise .6s ease-out forwards}
+  .bar{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:grow 1.4s ease-out .5s forwards}
+  .halo{fill:none;stroke:${pForm.accent};stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ping 2.6s ease-out infinite}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes grow{to{transform:scaleX(1)}}
+  @keyframes ping{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}.bar{transform:none!important}.halo{display:none}}
+</style>
+<rect x="1" y="1" width="898" height="198" rx="10" fill="#161b22" stroke="#30363d"/>
+<polygon class="halo" points="110,40 162,70 162,130 110,160 58,130 58,70"/>
+<polygon points="110,40 162,70 162,130 110,160 58,130 58,70" fill="#0d1117" stroke="${pForm.accent}" stroke-width="4" stroke-linejoin="round"/>
+<g class="row" style="animation-delay:.1s">
+<text class="mono" x="110" y="86" font-size="10" letter-spacing="2" fill="#8b949e" text-anchor="middle">LEVEL</text>
+<text class="sans" x="110" y="128" font-size="44" font-weight="800" fill="#ffffff" text-anchor="middle">${level}</text>
+</g>
+<g class="row" style="animation-delay:.2s">
+<text class="sans" x="214" y="62" font-size="26" font-weight="700" fill="#e6edf3">Kershey</text>
+<text class="mono" x="214" y="86" font-size="12" letter-spacing="2" fill="${pForm.accent}">${title}  /  ${pForm.name} FORM</text>
+</g>
+<rect x="214" y="106" width="270" height="12" rx="6" fill="#21262d"/>
+<rect class="bar" x="214" y="106" width="${Math.max(6, Math.round(270 * xpPct))}" height="12" rx="6" fill="${pForm.accent}"/>
+<g class="row" style="animation-delay:.5s">
+<text class="mono" x="214" y="140" font-size="11" fill="#e6edf3">${fmtNum(xp)} / ${fmtNum(xpNext)} XP</text>
+<text class="mono" x="214" y="158" font-size="10" fill="#8b949e">${fmtNum(xpNext - xp)} XP to level ${level + 1}  (XP = contributions, past year)</text>
+</g>
+${tiles}
+</svg>
+`;
+
+// ---------- header (reacts to the streak form) ----------
+const HROLES = ["Web Developer", "Builder", "BSIT Student", "UI/UX + Automation"];
+const HTOKENS = [
+  ["{ }", 400, 70, 9, 0], ["</>", 470, 250, 11, 3], ["=>", 540, 120, 8, 5],
+  ["();", 430, 180, 10, 1], ["const", 520, 40, 12, 6], ["[ ]", 570, 220, 9, 2],
+  ["&&", 372, 222, 10, 7], ["git", 600, 275, 11, 4], ["npm", 410, 280, 12, 8],
+  ["0x1F", 590, 60, 9, 9], ["async", 880, 40, 10, 2], ["< />", 870, 270, 12, 5],
+  ["fn()", 330, 40, 9, 6], ["#", 340, 270, 8, 1],
+];
+const hf = pForm;
+const hcx = 740, hcy = 150, hR = 34;
+const hcirc = (rr) => `M${hcx + rr},${hcy} a${rr},${rr} 0 1,1 ${-2 * rr},0 a${rr},${rr} 0 1,1 ${2 * rr},0`;
+const hL = 26 * hf.k;
+const hLayers = [
+  [hL, Math.round(16 * hf.sp), 1, hf.c[0], 0.6, 1.25],
+  [hL * 0.78, Math.round(13 * hf.sp), 2, hf.c[1], 0.7, 0.95],
+  [hL * 0.5, Math.round(10 * hf.sp), 3, hf.c[2], 0.8, 0.75],
+];
+const hFlames = hLayers
+  .map(([len, n, seed, fill, op, dur]) => `<polygon class="fl" points="${radialBurst(hcx, hcy, hR, len, Math.max(5, n), seed)}" fill="${fill}" opacity="${op}" style="animation-duration:${dur}s"/>`)
+  .join("\n");
+const statLine = `Philippines &#183; always a student${current > 0 ? ` &#183; ${current}-day streak` : ""}`;
+const header = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Kershey - Web Developer, Builder, BSIT Student">
+<style>
+  .mono{font-family:${MONO}}
+  .sans{font-family:${SANS}}
+  .prompt{fill:#8b949e;font-size:14px;opacity:0;animation:in .6s ease-out .1s forwards}
+  .name{fill:#e6edf3;font-size:78px;font-weight:700;opacity:0;animation:up .8s ease-out .4s forwards}
+  .role{fill:${hf.accent};font-size:26px;opacity:0;animation:cycle 12s infinite}
+  .loop{fill:#8b949e;font-size:13px;opacity:0;animation:in .8s ease-out 1.2s forwards}
+  .stat{fill:#8b949e;font-size:13px;opacity:0;animation:in .8s ease-out 1.6s forwards}
+  .dot{fill:#3fb950;animation:pulse 2s ease-in-out infinite}
+  .tk{fill:#8b949e;font-size:15px;opacity:0;animation:float 10s ease-in-out infinite}
+  .spin{transform-box:view-box;transform-origin:${hcx}px ${hcy}px;animation:spin 30s linear infinite}
+  .spin2{transform-box:view-box;transform-origin:${hcx}px ${hcy}px;animation:spin 46s linear infinite reverse}
+  .core{animation:breathe 3s ease-in-out infinite;transform-box:view-box;transform-origin:${hcx}px ${hcy}px}
+  .fl{transform-box:view-box;transform-origin:${hcx}px ${hcy}px;animation:flick 1s ease-in-out infinite alternate}
+  .wave{fill:none;stroke:${hf.accent};stroke-width:2;transform-box:fill-box;transform-origin:center;animation:wave 2.6s ease-out infinite}
+  .scan{animation:scan 7s linear infinite}
+  @keyframes in{to{opacity:1}}
+  @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes cycle{0%{opacity:0;transform:translateY(8px)}4%{opacity:1;transform:none}22%{opacity:1;transform:none}26%{opacity:0;transform:translateY(-8px)}100%{opacity:0}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  @keyframes float{0%{opacity:0;transform:translateY(34px)}20%{opacity:.45}80%{opacity:.45}100%{opacity:0;transform:translateY(-40px)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  @keyframes flick{0%{transform:scale(.95,.92)}100%{transform:scale(1.05,1.07)}}
+  @keyframes wave{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.1)}}
+  @keyframes scan{0%{transform:translateY(-10px);opacity:0}8%{opacity:.5}92%{opacity:.5}100%{transform:translateY(310px);opacity:0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.prompt,.name,.loop,.stat,.role{opacity:1!important}.role:not(.r0){display:none}.tk{opacity:.3!important}.wave{display:none}}
+</style>
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#21262d"/></pattern>
+  <clipPath id="clip"><rect width="900" height="300" rx="10"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+<rect width="900" height="300" fill="#0d1117"/>
+<rect width="900" height="300" fill="url(#grid)"/>
+<rect class="scan" x="0" y="0" width="900" height="2" fill="${hf.accent}"/>
+${HTOKENS.map(([t, x, y, d, delay]) => `<text class="mono tk" x="${x}" y="${y}" style="animation-duration:${d}s;animation-delay:-${delay}s">${esc(t)}</text>`).join("\n")}
+<g>
+  <circle cx="${hcx}" cy="${hcy}" r="62" fill="none" stroke="#30363d" stroke-width="1.5"/>
+  <g class="spin"><circle cx="${hcx}" cy="${hcy}" r="92" fill="none" stroke="#30363d" stroke-width="1.5" stroke-dasharray="3 9"/></g>
+  <g class="spin2"><circle cx="${hcx}" cy="${hcy}" r="124" fill="none" stroke="#30363d" stroke-width="1.5" stroke-dasharray="14 10"/></g>
+  <circle r="5" fill="#58a6ff"><animateMotion dur="8s" repeatCount="indefinite" path="${hcirc(62)}"/></circle>
+  <circle r="5" fill="#d2a8ff"><animateMotion dur="14s" repeatCount="indefinite" path="${hcirc(92)}"/></circle>
+  <circle r="5" fill="#3fb950"><animateMotion dur="14s" begin="-7s" repeatCount="indefinite" path="${hcirc(92)}"/></circle>
+  <circle r="6" fill="#f0883e"><animateMotion dur="22s" repeatCount="indefinite" path="${hcirc(124)}"/></circle>
+  <circle r="4" fill="#e6edf3"><animateMotion dur="22s" begin="-11s" repeatCount="indefinite" path="${hcirc(124)}"/></circle>
+  ${hf.name === "BLUE" ? `<circle class="wave" cx="${hcx}" cy="${hcy}" r="${hR}"/>` : ""}
+  ${hFlames}
+  <g class="core">
+    <circle cx="${hcx}" cy="${hcy}" r="${hR}" fill="#161b22" stroke="${hf.accent}" stroke-width="2"/>
+    <text class="mono" x="${hcx}" y="${hcy + 12}" font-size="34" font-weight="700" fill="#e6edf3" text-anchor="middle">K</text>
+  </g>
+</g>
+<text class="mono prompt" x="40" y="52">~/kershey-dev $ whoami</text>
+<text class="sans name" x="38" y="144">Kershey</text>
+${HROLES.map((r, i) => `<text class="mono role r${i}" x="42" y="192" style="animation-delay:${i * 3}s">${esc(r)}</text>`).join("\n")}
+<text class="mono loop" x="42" y="232">build &#8594; learn &#8594; improve &#8594; repeat</text>
+<circle class="dot" cx="46" cy="264" r="4"/>
+<text class="mono stat" x="58" y="268">${statLine}</text>
+</g>
+</svg>
+`;
+
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "stats.svg"), stats);
 writeFileSync(join(outDir, "building.svg"), building);
 writeFileSync(join(outDir, "streak-default.svg"), streakDefault);
 writeFileSync(join(outDir, "streak-aura.svg"), streakAura);
+writeFileSync(join(outDir, "player.svg"), player);
+writeFileSync(join(outDir, "header.svg"), header);
 console.log(
   `stats: ${repos.length} repos${includesPrivate ? " (incl. private)" : ""}, ${top.map((t) => t.name).join("/")}, ${activity.length} activity rows, streak ${current}/${longest}`
 );

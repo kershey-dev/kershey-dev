@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="164" viewBox="0 0 900 164" role="img" aria-label="Latest public activity">
+<style>
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}
+  .sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+  .row{opacity:0;animation:rise .6s ease-out forwards}
+  .live{animation:pulse 1.6s ease-in-out infinite}
+  .dot{fill:#3fb950;animation:pulse 1.6s ease-in-out infinite}
+  @keyframes rise{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}}
+</style>
+<rect x="1" y="1" width="898" height="162" rx="10" fill="#161b22" stroke="#30363d"/>
+<circle class="dot" cx="30" cy="30" r="4"/>
+<text class="mono" x="44" y="34" font-size="12" letter-spacing="1" fill="#8b949e">NOW BUILDING  /  LATEST PUBLIC COMMITS</text>
+<g class="row" style="animation-delay:0.2s">
+<circle cx="32" cy="79" r="3.5" fill="#3fb950" class="live"/>
+<text class="mono" x="48" y="84" font-size="13" fill="#58a6ff">kershey-dev</text>
+<text class="sans" x="260" y="84" font-size="13" fill="#e6edf3">Empty commit to refresh README</text>
+<text class="mono" x="870" y="84" font-size="12" fill="#8b949e" text-anchor="end">Dec 7</text>
+</g>
+<g class="row" style="animation-delay:0.35s">
+<circle cx="32" cy="123" r="3.5" fill="#58a6ff"/>
+<text class="mono" x="48" y="128" font-size="13" fill="#58a6ff">impact-auto</text>
+<text class="sans" x="260" y="128" font-size="13" fill="#e6edf3">Replace repair photos with public-domain/CC0 stock images</text>
+<text class="mono" x="870" y="128" font-size="12" fill="#8b949e" text-anchor="end">Nov 17</text>
+</g>
+</svg>

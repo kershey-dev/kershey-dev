@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200" role="img" aria-label="Player card: level 10 BUILDER, 2,191 XP, 112 day streak">
+<style>
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}
+  .sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+  .pop{opacity:0;animation:pop .5s ease-out forwards}
+  .row{opacity:0;animation:rise .6s ease-out forwards}
+  .bar{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:grow 1.4s ease-out .5s forwards}
+  .halo{fill:none;stroke:#79c0ff;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ping 2.6s ease-out infinite}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes grow{to{transform:scaleX(1)}}
+  @keyframes ping{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}.bar{transform:none!important}.halo{display:none}}
+</style>
+<rect x="1" y="1" width="898" height="198" rx="10" fill="#161b22" stroke="#30363d"/>
+<polygon class="halo" points="110,40 162,70 162,130 110,160 58,130 58,70"/>
+<polygon points="110,40 162,70 162,130 110,160 58,130 58,70" fill="#0d1117" stroke="#79c0ff" stroke-width="4" stroke-linejoin="round"/>
+<g class="row" style="animation-delay:.1s">
+<text class="mono" x="110" y="86" font-size="10" letter-spacing="2" fill="#8b949e" text-anchor="middle">LEVEL</text>
+<text class="sans" x="110" y="128" font-size="44" font-weight="800" fill="#ffffff" text-anchor="middle">10</text>
+</g>
+<g class="row" style="animation-delay:.2s">
+<text class="sans" x="214" y="62" font-size="26" font-weight="700" fill="#e6edf3">Kershey</text>
+<text class="mono" x="214" y="86" font-size="12" letter-spacing="2" fill="#79c0ff">BUILDER  /  BLUE FORM</text>
+</g>
+<rect x="214" y="106" width="270" height="12" rx="6" fill="#21262d"/>
+<rect class="bar" x="214" y="106" width="123" height="12" rx="6" fill="#79c0ff"/>
+<g class="row" style="animation-delay:.5s">
+<text class="mono" x="214" y="140" font-size="11" fill="#e6edf3">2,191 / 2,420 XP</text>
+<text class="mono" x="214" y="158" font-size="10" fill="#8b949e">229 XP to level 11  (XP = contributions, past year)</text>
+</g>
+<g class="pop" style="animation-delay:0.4s">
+<rect x="520" y="30" width="112" height="72" rx="8" fill="#161b22" stroke="#79c0ff" stroke-opacity="0.7"/>
+<g transform="translate(540,54)"><polygon points="11,1 4,11 9,11 8,19 16,8 11,8" fill="#79c0ff" stroke="#79c0ff" stroke-width="1" stroke-linejoin="round" transform="translate(-10,-10)"/></g>
+<text class="sans" x="560" y="52" font-size="11" font-weight="600" fill="#e6edf3">30-day</text>
+<text class="sans" x="560" y="66" font-size="10" fill="#8b949e">streak</text>
+<text class="mono" x="530" y="86" font-size="10" fill="#79c0ff">unlocked</text>
+
+</g>
+<g class="pop" style="animation-delay:0.52s">
+<rect x="644" y="30" width="112" height="72" rx="8" fill="#161b22" stroke="#79c0ff" stroke-opacity="0.7"/>
+<g transform="translate(664,54)"><polygon points="11,1 4,11 9,11 8,19 16,8 11,8" fill="#79c0ff" stroke="#79c0ff" stroke-width="1" stroke-linejoin="round" transform="translate(-10,-10)"/></g>
+<text class="sans" x="684" y="52" font-size="11" font-weight="600" fill="#e6edf3">100-day</text>
+<text class="sans" x="684" y="66" font-size="10" fill="#8b949e">streak</text>
+<text class="mono" x="654" y="86" font-size="10" fill="#79c0ff">unlocked</text>
+
+</g>
+<g class="pop" style="animation-delay:0.64s">
+<rect x="768" y="30" width="112" height="72" rx="8" fill="#161b22" stroke="#30363d" stroke-opacity="1"/>
+<g transform="translate(788,54)"><polygon points="11,1 4,11 9,11 8,19 16,8 11,8" fill="#6e7681" stroke="#6e7681" stroke-width="1" stroke-linejoin="round" transform="translate(-10,-10)"/></g>
+<text class="sans" x="808" y="52" font-size="11" font-weight="600" fill="#8b949e">365-day</text>
+<text class="sans" x="808" y="66" font-size="10" fill="#8b949e">streak</text>
+<text class="mono" x="778" y="86" font-size="10" fill="#6e7681">112 / 365</text>
+<rect x="778" y="92" width="92" height="3" rx="1.5" fill="#21262d"/><rect x="778" y="92" width="28.2" height="3" rx="1.5" fill="#6e7681"/>
+</g>
+<g class="pop" style="animation-delay:0.76s">
+<rect x="520" y="114" width="112" height="72" rx="8" fill="#161b22" stroke="#79c0ff" stroke-opacity="0.7"/>
+<g transform="translate(540,138)"><g transform="translate(-10,-10)" fill="#79c0ff"><rect x="2" y="10" width="4" height="8" rx="1"/><rect x="8" y="5" width="4" height="13" rx="1"/><rect x="14" y="1" width="4" height="17" rx="1"/></g></g>
+<text class="sans" x="560" y="136" font-size="11" font-weight="600" fill="#e6edf3">2,000</text>
+<text class="sans" x="560" y="150" font-size="10" fill="#8b949e">contributions</text>
+<text class="mono" x="530" y="170" font-size="10" fill="#79c0ff">unlocked</text>
+
+</g>
+<g class="pop" style="animation-delay:0.88s">
+<rect x="644" y="114" width="112" height="72" rx="8" fill="#161b22" stroke="#30363d" stroke-opacity="1"/>
+<g transform="translate(664,138)"><g transform="translate(-10,-10)" fill="#6e7681"><rect x="2" y="10" width="4" height="8" rx="1"/><rect x="8" y="5" width="4" height="13" rx="1"/><rect x="14" y="1" width="4" height="17" rx="1"/></g></g>
+<text class="sans" x="684" y="136" font-size="11" font-weight="600" fill="#8b949e">3,000</text>
+<text class="sans" x="684" y="150" font-size="10" fill="#8b949e">contributions</text>
+<text class="mono" x="654" y="170" font-size="10" fill="#6e7681">2,191 / 3,000</text>
+<rect x="654" y="176" width="92" height="3" rx="1.5" fill="#21262d"/><rect x="654" y="176" width="67.2" height="3" rx="1.5" fill="#6e7681"/>
+</g>
+<g class="pop" style="animation-delay:1s">
+<rect x="768" y="114" width="112" height="72" rx="8" fill="#161b22" stroke="#79c0ff" stroke-opacity="0.7"/>
+<g transform="translate(788,138)"><g transform="translate(-10,-10)" fill="none" stroke="#79c0ff" stroke-width="2" stroke-linejoin="round"><polygon points="10,2 18,6 10,10 2,6"/><polyline points="2,10 10,14 18,10"/><polyline points="2,14 10,18 18,14"/></g></g>
+<text class="sans" x="808" y="136" font-size="11" font-weight="600" fill="#e6edf3">10</text>
+<text class="sans" x="808" y="150" font-size="10" fill="#8b949e">repositories</text>
+<text class="mono" x="778" y="170" font-size="10" fill="#79c0ff">unlocked</text>
+
+</g>
+</svg>
